@@ -1,0 +1,104 @@
+
+const out = document.querySelector("#out");
+
+function show(label, value) {
+    const text = typeof value === "object"
+        ? JSON.stringify(value)
+        : String(value);
+
+    out.textContent += label + ": " + text + "\n";
+    console.log(label, value);
+}
+
+// A1: Function declaration
+function percent(obtained, total) {
+    return (obtained / total) * 100;
+}
+
+// A2: Function expression
+const letter = function (pct) {
+    if (pct >= 85) return "A";
+    if (pct >= 70) return "B";
+    if (pct >= 60) return "C";
+    if (pct >= 50) return "D";
+    return "F";
+};
+
+// A3: Arrow function
+const isPass = (pct) => pct >= 50;
+
+// Display results
+show("A1 percent(42, 50)", percent(42, 50));
+show("A2 letter(84)", letter(84));
+show("A3 isPass(49)", isPass(49));
+
+
+ // B1 and B2: Default parameter and rest parameters
+function describe(course, type = "Quiz", ...notes) {
+    const extra = notes.length > 0
+        ? " (" + notes.join(", ") + ")"
+        : "";
+
+    return `${course} ${type}${extra}`;
+}
+
+// B3: Rest parameter in a sum function
+function sumAll(...numbers) {
+    let total = 0;
+
+    for (const n of numbers) {
+        total += n;
+    }
+
+    return total;
+}
+
+// Display results
+show("B1", describe("CIT331"));
+show("B2", describe("CIT331", "Midterm"));
+show("B3", describe("CIT331", "Lab", "late", "bonus"));
+show("B4", sumAll(10, 20, 30));
+
+
+ // C1 and C2: Counter closure
+function makeCounter(start = 0) {
+    let count = start;
+    return () => ++count;
+}
+
+const nextId = makeCounter(100);
+
+show("C1", nextId());
+show("C2", nextId());
+
+// C3: A separate counter
+const other = makeCounter();
+
+show("C3", other());
+
+// C4 and C5: Pass mark closure
+function passMark(mark) {
+    return (pct) => pct >= mark;
+}
+
+const passUni = passMark(50);
+const passHonours = passMark(80);
+
+show("C4", passUni(65));
+show("C5", passHonours(65));
+
+
+ // D1, D2 and D3: Callback function
+function repeat(times, action) {
+    for (let i = 0; i < times; i++) {
+        action(i);
+    }
+}
+
+repeat(3, (i) => show("D" + (i + 1), "round " + i));
+
+// D4: Timer
+setTimeout(() => show("D4", "this runs later"), 1000);
+
+// D5: Normal execution
+show("D5", "this runs first");
