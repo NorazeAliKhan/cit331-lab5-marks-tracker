@@ -2,23 +2,23 @@
 // buggy.js: ten functions, each with ONE bug.
 // Fix them so every test passes.
 
-// Bug 1
-const double = (n) => { n * 2 };
+// Bug 1 - Fixed
+const double = (n) => n * 2;
 
-// Bug 2
+// Bug 2 - Fixed
 function sortNumbers(numbers) {
-  return [...numbers].sort();
+  return [...numbers].sort((a, b) => a - b);
 }
 
-// Bug 3
+// Bug 3 - Fixed
 function isPass(percentage) {
-  return percentage > 50;
+  return percentage >= 50;
 }
 
-// Bug 4
+// Bug 4 - Fixed
 function total(numbers) {
   let sum = 0;
-  for (let i = 0; i <= numbers.length; i++) {
+  for (let i = 0; i < numbers.length; i++) {
     sum += numbers[i];
   }
   return sum;
@@ -57,28 +57,21 @@ function isCourseCode(code) {
 }
 
 // ---------------- Tests: do not edit below this line ----------------
-
 const tests = [
   { name: "double(4)", run: () => double(4), expect: 8 },
-
   {
     name: "sortNumbers([10, 9, 100, 1])",
     run: () => sortNumbers([10, 9, 100, 1]),
     expect: [1, 9, 10, 100],
   },
-
   { name: "isPass(50)", run: () => isPass(50), expect: true },
-
   { name: "total([1, 2, 3])", run: () => total([1, 2, 3]), expect: 6 },
-
   { name: "average([]) must not crash", run: () => average([]), expect: 0 },
-
   {
     name: "removeId([{id:1},{id:2}], 1)",
     run: () => removeId([{ id: 1 }, { id: 2 }], 1),
     expect: [{ id: 2 }],
   },
-
   {
     name: "cheapNames under Rs 100",
     run: () => cheapNames([
@@ -87,7 +80,6 @@ const tests = [
     ]),
     expect: ["Tea"],
   },
-
   {
     name: "withMarks keeps the original unchanged",
     run: () => {
@@ -97,13 +89,11 @@ const tests = [
     },
     expect: [9, 5],
   },
-
   {
     name: 'parseOrEmpty("not json")',
     run: () => parseOrEmpty("not json"),
     expect: [],
   },
-
   {
     name: 'isCourseCode("CIT3315") must be false',
     run: () => [isCourseCode("CIT331"), isCourseCode("CIT3315")],
