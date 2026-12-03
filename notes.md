@@ -27,3 +27,15 @@ The read function returns undefined because arrow functions do not have their ow
    JSON.stringify converts an object into text, and JSON.parse converts that text back into an object.
 
    Sorting the original array changes its order, so we use [...records] to create a copy and protect the original data.
+
+   ## Storage and security
+
+1. Why did the hostile record not appear?
+The hostile record did not appear because the website validates saved records when loading data. Invalid records are filtered out.
+
+2. Which two defences protected you?
+- Validating data on load prevents invalid records from being displayed.
+- Using textContent displays user input as plain text instead of executing HTML.
+
+3. Why is validating on the client alone never enough?
+Client-side validation can be bypassed by users. The server must also validate data to protect the application.
