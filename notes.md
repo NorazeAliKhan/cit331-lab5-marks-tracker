@@ -39,3 +39,19 @@ The hostile record did not appear because the website validates saved records wh
 
 3. Why is validating on the client alone never enough?
 Client-side validation can be bypassed by users. The server must also validate data to protect the application.
+
+
+## Bug log (Task 7)
+
+| # | Symptom (what I saw) | Cause | Fix |
+|---|----------------------|-------|-----|
+| 1 | Function returned undefined | Missing return statement | Added return |
+| 2 | Numbers sorted incorrectly | Default sort uses alphabetical order | Added numeric comparison |
+| 3 | 50% was not passing | Used > instead of >= | Changed to >= |
+| 4 | Total gave an incorrect result | Loop went one step too far | Changed <= to < |
+| 5 | Average of empty array crashed | Reduce had no initial value | Added empty-array check and initial value |
+| 6 | Wrong item was removed | Used assignment instead of comparison | Used !== |
+| 7 | Cheap names were not returned | Used forEach instead of map | Changed to map |
+| 8 | Original record was changed | Both variables shared the same object | Used object spread to make a copy |
+| 9 | Invalid JSON crashed the function | JSON.parse threw an error | Added try/catch |
+| 10 | Invalid course code was accepted | Regex had no start/end anchors | Added ^ and $ |
