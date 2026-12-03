@@ -1,6 +1,6 @@
 
 // buggy.js: ten functions, each with ONE bug.
-// Fix them so every test passes.
+// Bugs 1 to 8 are now fixed.
 
 // Bug 1 - Fixed
 const double = (n) => n * 2;
@@ -24,34 +24,35 @@ function total(numbers) {
   return sum;
 }
 
-// Bug 5
+// Bug 5 - Fixed
 function average(numbers) {
-  return numbers.reduce((sum, n) => sum + n) / numbers.length;
+  if (numbers.length === 0) return 0;
+  return numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
 }
 
-// Bug 6
+// Bug 6 - Fixed
 function removeId(list, id) {
-  return list.filter(item => item.id = id);
+  return list.filter(item => item.id !== id);
 }
 
-// Bug 7
+// Bug 7 - Fixed
 function cheapNames(items) {
-  return items.filter(i => i.price < 100).forEach(i => i.name);
+  return items.filter(i => i.price < 100).map(i => i.name);
 }
 
-// Bug 8
+// Bug 8 - Fixed
 function withMarks(record, marks) {
-  const copy = record;
+  const copy = { ...record };
   copy.obtained = marks;
   return copy;
 }
 
-// Bug 9
+// Bug 9 - Still needs fixing
 function parseOrEmpty(text) {
   return JSON.parse(text);
 }
 
-// Bug 10
+// Bug 10 - Still needs fixing
 function isCourseCode(code) {
   return /[A-Z]{3}\d{3}/.test(code);
 }
