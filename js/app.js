@@ -2,18 +2,20 @@
 // app.js: the Marks Tracker page (DOM code).
 // Calculations live in calc.js.
 
+// ---------- Page elements ----------
+
 const body = document.querySelector("#records-body");
 const emptyMessage = document.querySelector("#empty-message");
 const courseSelect = document.querySelector("#filter-course");
 const sortSelect = document.querySelector("#sort-by");
 
-let records = [...sampleData]; // A copy, so sampleData never changes
+// Load saved records, or use sample data if nothing is saved.
+let records = loadRecords() ?? [...sampleData];
 
 const view = {
   course: "all",
   sort: "newest"
 };
-
 
 // ---------- Filtering and sorting ----------
 
@@ -39,7 +41,6 @@ function visibleRecords() {
   return list.sort(sorters[view.sort]);
 }
 
-
 // ---------- Drawing the page from the data ----------
 
 function makeCell(text) {
@@ -60,10 +61,12 @@ function renderRow(record) {
 
   const actionCell = document.createElement("td");
   const button = document.createElement("button");
+
   button.type = "button";
   button.className = "remove";
   button.dataset.id = record.id;
   button.textContent = "Remove";
+
   button.setAttribute(
     "aria-label",
     `Remove ${record.course} ${record.type}`
@@ -72,6 +75,7 @@ function renderRow(record) {
   actionCell.append(button);
 
   const tr = document.createElement("tr");
+
   tr.append(
     makeCell(record.course),
     makeCell(record.type),
@@ -89,10 +93,13 @@ function renderStats(list) {
   const s = summarise(list);
 
   document.querySelector("#stat-count").textContent = s.count;
+
   document.querySelector("#stat-average").textContent =
     s.average.toFixed(1) + "%";
+
   document.querySelector("#stat-best").textContent =
     s.best.toFixed(1) + "%";
+
   document.querySelector("#stat-passed").textContent = s.passed;
 }
 
@@ -120,16 +127,17 @@ function render() {
   renderCourseOptions();
 
   const list = visibleRecords();
+
   body.innerHTML = "";
 
   list.forEach(r => body.append(renderRow(r)));
 
   emptyMessage.hidden = list.length > 0;
+
   renderStats(list);
 }
 
-
-// ---------- Controls ----------
+// ---------- Filtering and sorting controls ----------
 
 courseSelect.addEventListener("change", () => {
   view.course = courseSelect.value;
@@ -141,15 +149,18 @@ sortSelect.addEventListener("change", () => {
   render();
 });
 
-// ===== TASK 5: form code goes below this line =====
 // ---------- The form ----------
+
 const form = document.querySelector("#record-form");
 const formMessage = document.querySelector("#form-message");
+
 const fields = ["course", "type", "obtained", "total", "date"];
 
 function showError(field, message) {
   const input = form.elements[field];
+
   document.querySelector("#" + field + "-error").textContent = message;
+
   input.setAttribute("aria-invalid", message ? "true" : "false");
 }
 
@@ -157,22 +168,25 @@ function nextId() {
   return records.reduce((max, r) => Math.max(max, r.id), 0) + 1;
 }
 
-// Check each field when the user leaves it
+// Check each field when the user leaves it.
 fields.forEach(field => {
   form.elements[field].addEventListener("blur", () => {
     showError(field, rules[field](form.elements[field].value));
   });
 });
 
+// Add a new record.
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const data = Object.fromEntries(new FormData(form));
 
   const errors = validateRecord(data);
+
   fields.forEach(field => showError(field, errors[field] ?? ""));
 
   const firstBad = fields.find(field => errors[field]);
+
   if (firstBad) {
     formMessage.textContent = "";
     form.elements[firstBad].focus();
@@ -188,11 +202,89 @@ form.addEventListener("submit", (event) => {
     date: data.date,
   });
 
+  // Save records in browser storage.
+  saveRecords(records);
+
   form.reset();
+
   formMessage.textContent = "Record added.";
+
   render();
 });
-// ===== TASK 6: storage code goes below this line =====
+
+// ===== TASK 6: storage and data tools =====
+
+// ---------- Remove records ----------
+
+body.addEventListener("click", (event) => {
+  const button = event.target.closest(".remove");
+
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+
+  records = records.filter(r => r.id !== id);
+
+  saveRecords(records);
+
+  render();
+});
+
+// ---------- Backup and restore elements ----------
+
+const jsonBox = document.querySelector("#json-box");
+const dataMessage = document.querySelector("#data-message");
+
+// ---------- Export JSON ----------
+
+document.querySelector("#export-json").addEventListener("click", () => {
+  jsonBox.value = JSON.stringify(records, null, 2);
+
+  dataMessage.textContent = `Exported ${records.length} records.`;
+});
+
+// ---------- Import JSON ----------
+
+document.querySelector("#import-json").addEventListener("click", () => {
+  const result = parseImport(jsonBox.value);
+
+  dataMessage.textContent = result.message;
+
+  if (!result.ok) return;
+
+  records = result.records;
+
+  saveRecords(records);
+
+  render();
+});
+
+// ---------- Load sample data ----------
+
+document.querySelector("#reset-sample").addEventListener("click", () => {
+  records = [...sampleData];
+
+  saveRecords(records);
+
+  render();
+
+  dataMessage.textContent = "Sample data loaded.";
+});
+
+// ---------- Clear all records ----------
+
+document.querySelector("#clear-all").addEventListener("click", () => {
+  if (!confirm("Delete all records?")) return;
+
+  records = [];
+
+  saveRecords(records);
+
+  render();
+
+  dataMessage.textContent = "All records deleted.";
+});
+
+// ---------- Display the page ----------
 
 render();
-
