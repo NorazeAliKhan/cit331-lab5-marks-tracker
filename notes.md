@@ -25,3 +25,5 @@ The read function returns undefined because arrow functions do not have their ow
 
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
    JSON.stringify converts an object into text, and JSON.parse converts that text back into an object.
+
+   Sorting the original array changes its order, so we use [...records] to create a copy and protect the original data.
