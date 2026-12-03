@@ -1,6 +1,5 @@
 
-// buggy.js: ten functions, each with ONE bug.
-// Bugs 1 to 8 are now fixed.
+// buggy.js: all ten bugs fixed.
 
 // Bug 1 - Fixed
 const double = (n) => n * 2;
@@ -47,14 +46,18 @@ function withMarks(record, marks) {
   return copy;
 }
 
-// Bug 9 - Still needs fixing
+// Bug 9 - Fixed
 function parseOrEmpty(text) {
-  return JSON.parse(text);
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    return [];
+  }
 }
 
-// Bug 10 - Still needs fixing
+// Bug 10 - Fixed
 function isCourseCode(code) {
-  return /[A-Z]{3}\d{3}/.test(code);
+  return /^[A-Z]{3}\d{3}$/.test(code);
 }
 
 // ---------------- Tests: do not edit below this line ----------------
