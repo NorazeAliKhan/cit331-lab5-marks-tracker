@@ -8,3 +8,20 @@ C5 = false
 ## this
 
 The read function returns undefined because arrow functions do not have their own this. It should be written as a short method so this refers to the broken object.
+
+## Objects and JSON (Task 2)
+
+1. G2 and G3 look similar. Why did only G3 change the original object?
+   G2 creates a separate copy using spread, while G3 refers to the same original object.
+
+2. Why is F2 undefined, and how would you fix it?
+   Arrow functions do not have their own this. I would use a normal object method instead.
+
+3. When is ?? better than ||?
+   ?? is better when 0 or false is a valid value and I only want a default for null or undefined.
+
+4. Which error name did JSON.parse produce for single-quoted text?
+   SyntaxError.
+
+5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
+   JSON.stringify converts an object into text, and JSON.parse converts that text back into an object.
